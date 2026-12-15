@@ -74,4 +74,5 @@ input,select{width:100%;margin:6px 0 14px}
  article button{min-width:40px}
  input,select{font-size:16px}
  .legal{font-size:11px}
-}
+}.ad-preview{position:static;display:grid;place-items:center;width:100%;margin:16px auto;padding:16px;min-height:60px;border:1px dashed #545461;border-radius:12px;color:#ccc;font-size:13px}
+body{font-size:16px}nav button{font-size:12px}

@@ -133,4 +133,9 @@ updater?.onStatus(({event,percent})=>{
 render(0);
 if(location.protocol==='https:' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Mode hors ligne indisponible'));
+}if (location.hash === '#pub') {
+  const ad = document.createElement('aside');
+  ad.className = 'ad-preview';
+  ad.textContent = 'PUBLICITÉ · Simulation sans suivi';
+  document.querySelector('#content').after(ad);
 }
