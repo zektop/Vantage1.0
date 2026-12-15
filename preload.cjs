@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('vantageUpdates',{check:()=>ipcRenderer.invoke('vantage:check-updates'),install:()=>ipcRenderer.invoke('vantage:install-update'),onStatus:(callback)=>{const listener=(_event,data)=>callback(data);ipcRenderer.on('vantage:update-status',listener);return ()=>ipcRenderer.removeListener('vantage:update-status',listener);}});

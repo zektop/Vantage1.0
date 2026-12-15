@@ -1,0 +1,68 @@
+{
+  "name": "vantage-valorant-companion",
+  "version": "0.4.0",
+  "description": "VANTAGE - VALORANT Companion pour Windows",
+  "main": "main.cjs",
+  "author": "VANTAGE",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "com.vantage.valorantcompanion",
+    "productName": "VANTAGE",
+    "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "zektop",
+        "repo": "Vantage1.0",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "VANTAGE-Setup-${version}.${ext}",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.cjs",
+      "preload.cjs",
+      "package.json",
+      "node_modules/**/*",
+      "icon.ico",
+      "icon.png",
+      "app.js",
+      "style.css",
+      "orbit.svg",
+      "manifest.webmanifest"
+    ],
+    "artifactName": "VANTAGE-Setup-${version}.${ext}"
+  }
+}
