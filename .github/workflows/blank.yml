@@ -14,24 +14,29 @@ jobs:
       - name: Recuperer le projet
         uses: actions/checkout@v4
 
-      - name: Extraire VANTAGE
-        run: Expand-Archive -Path VANTAGE-PC-build.zip -DestinationPath .
-
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Installer les dependances
+      - name: Extraire VANTAGE
+        run: Expand-Archive -Path VANTAGE-PC-build.zip -DestinationPath .
+
+      - name: Installer toutes les dependances
         working-directory: vantage_app
-        run: npm run dist -- --publish never
+        run: npm install --include=dev
+
+      - name: Verifier Electron Builder
+        working-directory: vantage_app
+        run: npx electron-builder --version
 
       - name: Construire VANTAGE
         working-directory: vantage_app
-        run: npm run dist
+        run: npx electron-builder --win nsis --publish never
 
-      - name: Publier l'installateur
+      - name: Publier le fichier EXE
         uses: actions/upload-artifact@v4
         with:
           name: VANTAGE-Setup-Windows
           path: vantage_app/dist/*.exe
+          if-no-files-found: error
