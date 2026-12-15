@@ -24,7 +24,7 @@ jobs:
 
       - name: Installer les dependances
         working-directory: vantage_app
-        run: npm install
+        run: npm run dist -- --publish never
 
       - name: Construire VANTAGE
         working-directory: vantage_app
